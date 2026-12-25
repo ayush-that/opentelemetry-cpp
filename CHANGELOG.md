@@ -15,6 +15,13 @@ Increment the:
 
 ## [Unreleased]
 
+* [SDK] Log the measurements that `ObserverResult` drops because of an exception
+  instead of dropping them silently. Add `OTEL_INTERNAL_LOG_EXCEPTION`, which
+  reports a caught exception without allocating memory for the message, and keep
+  the default log handler from terminating the application when an allocation
+  fails
+  [#4701](https://github.com/open-telemetry/opentelemetry-cpp/issues/4701)
+
 * [BUILD] Export the DLL symbols of the configured ABI version, so that
   `OTELCPP_BUILD_DLL` works with `OTELCPP_WITH_ABI_VERSION_2`
   [#4859](https://github.com/open-telemetry/opentelemetry-cpp/pull/4859)
